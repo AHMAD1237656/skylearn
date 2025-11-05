@@ -1,0 +1,166 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <title>{% block title %}DjangoSMS{% endblock title %}</title>
+    <link rel="shortcut icon" href="{% static 'img/favicon.png' %}" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="{% static 'vendor/fontawesome-6.5.1/css/all.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'vendor/bootstrap-5.3.2/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.min.css' %}">
+    <style>
+        :root {
+            --bg: #fff;
+            --text: #222;
+            --nav-bg: #f8f8f8;
+            --primary: #3066be;
+            --link: #3066be;
+            --card-bg: #ffffff;
+            --sidebar-bg: #f3f5f7;
+            --header-bg: #f9f9fa;
+        }
+
+        [data-theme="dark"] {
+            --bg: #23272e;
+            --text: #f9f9fa;
+            --nav-bg: #20232a;
+            --primary: #a1949b;
+            --link: #373d38;
+            --card-bg: #2e323b;
+            --sidebar-bg: #1c2025;
+            --header-bg: #292c33;
+        }
+
+        body {
+            background-color: var(--bg) !important;
+            color: var(--text) !important;
+        }
+
+        nav,
+        .navbar {
+            background-color: var(--nav-bg) !important;
+            color: var(--text) !important;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        a,
+        a:visited,
+        a:hover {
+            color: var(--link) !important;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .fw-bold {
+            color: var(--text) !important;
+        }
+
+        /* Cards, boxes, sidebar */
+        .card,
+        .box,
+        .panel,
+        #sidebar {
+            background: var(--card-bg) !important;
+            color: var(--text) !important;
+        }
+
+        #sidebar,
+        .sidebar {
+            background: var(--sidebar-bg) !important;
+        }
+
+        .navbar-header,
+        .header,
+        .topbar {
+            background: var(--header-bg) !important;
+        }
+
+        /* Neat, compact theme button */
+        #theme-toggle {
+            position: fixed;
+            top: 54px;
+            right: 28px;
+            z-index: 99999;
+            padding: 4px 14px;
+            font-size: 0.93rem;
+            border: 2px solid #ced4da;
+            border-radius: 16px;
+            background: #f8f8f8;
+            color: #333;
+            box-shadow: none;
+            opacity: 0.94;
+            font-weight: 500;
+        }
+
+        #theme-toggle:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            opacity: 1;
+            transition: background 0.2s, color 0.2s;
+        }
+    </style>
+    {% block header %}{% endblock %}
+</head>
+
+<body>
+    <!-- Compact, neat theme toggle button -->
+    <button id="theme-toggle" class="btn btn-outline-secondary">
+        <i class="fa fa-lightbulb me-1"></i>
+        Theme
+    </button>
+    {% block sidebar %}
+    {% include 'sidebar.html' %}
+    {% endblock %}
+    {% block maincontent %}
+    <div id="main">
+        {% block topbar %}
+        {% include 'navbar.html' %}
+        {% endblock %}
+        <div class="container-fluid" id="main-content">
+            {% block content %}{% endblock content %}
+        </div>
+    </div>
+    {% endblock %}
+    <script src="{% url 'javascript-catalog' %}"></script>
+    <script type="text/javascript" src="{% static 'vendor/jquery-3.7.1/jquery-3.7.1.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'vendor/bootstrap-5.3.2/js/bootstrap.bundle.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/main.js' %}"></script>
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        toggleBtn.onclick = () => {
+            const currTheme = document.body.getAttribute('data-theme');
+            if (currTheme === 'dark') {
+                document.body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        };
+        window.onload = () => {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+            } else {
+                document.body.removeAttribute('data-theme');
+            }
+        };
+    </script>
+    {% block js %}{% endblock js %}
+</body>
+
+</html>
